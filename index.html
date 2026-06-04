@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>MIC05R2 — Real-World Conversation Capture &amp; Evaluation Device | GMIC.AI</title>
+<meta name="description" content="MIC05R2 is a secure, offline-capable audio capture device that brings Revenue Intelligence beyond virtual meetings into real-world customer conversations — field sales, healthcare AI scribes, and enterprise voice AI." />
+<link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<style>
+  /* ===== Tokens ===== */
+  :root{
+    --ink:#0a0b0d;
+    --ink-soft:#1c1f24;
+    --body:#5b6168;
+    --muted:#9aa0a8;
+    --blue:#2563eb;
+    --blue-dark:#1d4ed8;
+    --blue-soft:#93c5fd;
+    --border:#e7e8ea;
+    --border-strong:#d6d8db;
+    --bg-soft:#f8f9fa;
+    --dark:#0b0b0b;
+    --dark-2:#0f1115;
+    --dark-border:rgba(255,255,255,.12);
+    --green:#16a34a;
+    --cyan:#0ea5e9;
+    --radius:8px;
+    --maxw:1440px;
+    --pad:48px;
+  }
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{
+    margin:0;
+    font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+    color:var(--ink); background:#fff; line-height:1.6;
+    -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+  }
+  img{ max-width:100%; display:block; }
+  a{ color:inherit; text-decoration:none; }
+  h1,h2,h3,h4{ margin:0; letter-spacing:-0.025em; color:var(--ink); }
+  p{ margin:0; }
+  .wrap{ max-width:var(--maxw); margin:0 auto; padding:0 var(--pad); }
+
+  /* ===== Buttons ===== */
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:9px;
+    font-size:15px; font-weight:600; line-height:1; padding:15px 24px; border-radius:var(--radius);
+    border:1px solid transparent; cursor:pointer;
+    transition:background .18s, border-color .18s, color .18s, transform .18s; white-space:nowrap;
+  }
+  .btn-blue{ background:var(--blue); color:#fff; }
+  .btn-blue:hover{ background:var(--blue-dark); transform:translateY(-1px); }
+  .btn-dark{ background:var(--ink); color:#fff; }
+  .btn-dark:hover{ background:#000; transform:translateY(-1px); }
+  .btn-ghost{ background:#fff; color:var(--ink); border-color:var(--border-strong); }
+  .btn-ghost:hover{ border-color:var(--ink); }
+  .btn-white{ background:#fff; color:var(--ink); }
+  .btn-white:hover{ transform:translateY(-1px); }
+  .btn-outline-light{ background:transparent; color:#fff; border-color:rgba(255,255,255,.3); }
+  .btn-outline-light:hover{ border-color:#fff; }
+  .btn svg{ width:17px; height:17px; }
+
+  /* ===== Section bits ===== */
+  .eyebrow{ font-size:12px; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--blue); display:inline-flex; align-items:center; }
+  .sec{ padding:110px 0; }
+  .sec-dark{ background:var(--dark); color:#fff; }
+  .sec-dark h2,.sec-dark h3{ color:#fff; }
+  .sec-dark .eyebrow{ color:var(--blue-soft); }
+  .head{ max-width:720px; margin-bottom:60px; }
+  .head h2{ font-size:clamp(30px,3.6vw,46px); font-weight:800; line-height:1.07; letter-spacing:-.03em; margin-top:18px; }
+  .head p{ font-size:16px; color:var(--body); line-height:1.75; margin-top:18px; }
+  .sec-dark .head p{ color:#a8aeb6; }
+  .split-head{ display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:end; margin-bottom:60px; }
+  .split-head h2{ font-size:clamp(30px,3.6vw,46px); font-weight:800; line-height:1.07; letter-spacing:-.03em; margin-top:18px; }
+  .split-head .right-col p{ font-size:16px; color:var(--body); line-height:1.75; padding-bottom:6px; }
+  .sec-dark .split-head .right-col p{ color:#a8aeb6; }
+
+  /* ===== NAV ===== */
+  .nav{ position:sticky; top:0; z-index:100; background:rgba(255,255,255,.88); backdrop-filter:saturate(180%) blur(14px); border-bottom:1px solid var(--border); }
+  .nav-inner{ display:flex; align-items:center; justify-content:space-between; height:72px; }
+  .nav-logo{ display:flex; align-items:center; }
+  .nav-logo img{ height:24px; width:auto; display:block; }
+  .nav-links{ display:flex; align-items:center; gap:34px; }
+  .nav-link{ font-size:14.5px; font-weight:500; color:var(--ink-soft); transition:color .15s; }
+  .nav-link:hover{ color:var(--blue); }
+  .nav-burger{ display:none; flex-direction:column; gap:5px; width:42px; height:42px; align-items:center; justify-content:center; background:none; border:none; cursor:pointer; padding:0; }
+  .nav-burger span{ display:block; width:23px; height:2px; background:var(--ink); border-radius:2px; transition:.3s; }
+  .nav-burger.open span:nth-child(1){ transform:translateY(7px) rotate(45deg); }
+  .nav-burger.open span:nth-child(2){ opacity:0; }
+  .nav-burger.open span:nth-child(3){ transform:translateY(-7px) rotate(-45deg); }
+  .mobile-nav{ position:fixed; top:0; right:0; height:100vh; width:84%; max-width:350px; background:#fff; z-index:200; transform:translateX(100%); transition:transform .3s ease; box-shadow:-8px 0 40px rgba(0,0,0,.12); padding:92px 32px 40px; overflow-y:auto; }
+  .mobile-nav.open{ transform:translateX(0); }
+  .mobile-nav a{ display:block; font-size:16px; font-weight:500; padding:14px 0; border-bottom:1px solid var(--border); }
+  .mobile-nav .btn{ width:100%; margin-top:24px; }
+  .mobile-overlay{ position:fixed; inset:0; background:rgba(10,11,13,.45); z-index:150; display:none; }
+  .mobile-overlay.open{ display:block; }
+
+  /* ===== HERO ===== */
+  .hero{ padding:84px 0; }
+  .hero-grid{ display:grid; grid-template-columns:0.95fr 1.05fr; gap:64px; align-items:center; }
+  .hero h1{ font-size:clamp(38px,4.6vw,58px); font-weight:800; line-height:1.05; letter-spacing:-.03em; margin:22px 0 0; }
+  .hero .support{ font-size:18px; color:var(--body); line-height:1.6; margin-top:22px; max-width:480px; }
+  .hero-cta{ display:flex; gap:12px; margin-top:34px; flex-wrap:wrap; }
+  .hero-media{ position:relative; background:var(--bg-soft); border:1px solid var(--border); border-radius:14px; min-height:470px; display:flex; align-items:center; justify-content:center; padding:40px; overflow:hidden; }
+  .hero-media img{ width:100%; max-width:430px; object-fit:contain; }
+  .hero-media .ph{ display:none; flex-direction:column; align-items:center; gap:10px; color:var(--muted); }
+  .hero-media .ph .ph-name{ font-size:34px; font-weight:800; color:#c9cdd2; }
+  .media-tag{ position:absolute; top:22px; left:22px; display:inline-flex; align-items:center; gap:8px; background:#fff; border:1px solid var(--border); border-radius:999px; padding:8px 15px; font-size:12.5px; font-weight:600; color:var(--ink-soft); }
+  .media-tag .pulse{ width:8px; height:8px; border-radius:50%; background:var(--green); flex:none; }
+  .hero-stats{ display:grid; grid-template-columns:repeat(3,1fr); border:1px solid var(--border); border-radius:12px; margin-top:56px; overflow:hidden; }
+  .hero-stat{ padding:24px 28px; border-right:1px solid var(--border); }
+  .hero-stat:last-child{ border-right:none; }
+  .hero-stat .v{ font-size:26px; font-weight:800; letter-spacing:-.02em; }
+  .hero-stat .k{ font-size:13px; color:var(--body); margin-top:5px; }
+
+  /* ===== KEY SPECS — split layout, stacked horizontal cards ===== */
+  .spec-split{ display:grid; grid-template-columns:0.78fr 1.22fr; gap:60px; align-items:start; }
+  .spec-left{ position:sticky; top:96px; }
+  .spec-left h2{ font-size:clamp(28px,3.4vw,44px); font-weight:800; line-height:1.08; letter-spacing:-.03em; margin-top:18px; }
+  .spec-left p{ font-size:16px; color:var(--body); line-height:1.75; margin-top:18px; }
+  .spec-grid{ display:flex; flex-direction:column; gap:16px; }
+  .spec-card{ display:flex; gap:22px; align-items:flex-start; border:1px solid var(--border); border-radius:var(--radius); padding:28px 30px; background:#fff; transition:border-color .2s; }
+  .spec-card:hover{ border-color:var(--ink); }
+  .spec-ico{ flex:none; width:46px; height:46px; border-radius:10px; background:#eff4ff; color:var(--blue); display:flex; align-items:center; justify-content:center; }
+  .spec-ico svg{ width:22px; height:22px; }
+  .spec-ico.green{ background:#e9f7ee; color:var(--green); }
+  .spec-ico.cyan{ background:#e3f4fd; color:var(--cyan); }
+  .spec-body{ flex:1; min-width:0; }
+  .spec-card h3{ font-size:17px; font-weight:700; letter-spacing:-.02em; margin-top:2px; }
+  .spec-card .note{ font-size:13.5px; color:var(--body); margin-top:8px; line-height:1.6; }
+  .spec-list{ list-style:none; margin:13px 0 0; padding:0; display:flex; flex-direction:column; gap:9px; }
+  .spec-list li{ display:flex; gap:8px; font-size:13px; color:var(--ink-soft); align-items:flex-start; line-height:1.5; }
+  .spec-list li::before{ content:""; width:4px; height:4px; border-radius:50%; background:var(--blue); flex:none; margin-top:7px; }
+  .spec-tags{ display:flex; flex-wrap:wrap; gap:7px; margin-top:13px; }
+  .spec-tag{ font-size:12.5px; font-weight:600; color:var(--ink-soft); border:1px solid var(--border-strong); border-radius:6px; padding:6px 10px; display:inline-flex; align-items:center; gap:6px; }
+  .spec-tag svg{ width:14px; height:14px; color:var(--muted); }
+  .spec-tag.green{ color:var(--green); border-color:rgba(22,163,74,.4); }
+  .spec-tag.green svg{ color:var(--green); }
+  .spec-tag.cyan{ color:#0369a1; border-color:rgba(14,165,233,.4); }
+  .spec-tag.cyan svg{ color:var(--cyan); }
+
+  /* ===== WHY (dark) ===== */
+  .why-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:18px; }
+  .why-card{ border:1px solid var(--dark-border); border-radius:12px; padding:36px; background:rgba(255,255,255,.025); transition:border-color .2s, background .2s; }
+  .why-card:hover{ border-color:rgba(255,255,255,.28); background:rgba(255,255,255,.05); }
+  .why-num{ font-size:12px; font-weight:700; color:#6b7280; letter-spacing:.1em; }
+  .why-ico{ color:var(--blue-soft); margin-top:14px; }
+  .why-ico svg{ width:25px; height:25px; }
+  .why-card h3{ font-size:20px; font-weight:700; letter-spacing:-.02em; margin-top:18px; }
+  .why-card p{ font-size:14.5px; color:#a8aeb6; line-height:1.7; margin-top:11px; }
+
+  /* ===== CORE CAPABILITIES ===== */
+  .cap-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+  .cap-card{ border:1px solid var(--border); border-radius:var(--radius); padding:30px; background:#fff; transition:border-color .2s; }
+  .cap-card:hover{ border-color:var(--ink); }
+  .cap-ico{ width:42px; height:42px; border-radius:9px; background:#eff4ff; color:var(--blue); display:flex; align-items:center; justify-content:center; }
+  .cap-ico svg{ width:21px; height:21px; }
+  .cap-ico.green{ background:#e9f7ee; color:var(--green); }
+  .cap-ico.cyan{ background:#e3f4fd; color:var(--cyan); }
+  .cap-card h3{ font-size:17px; font-weight:700; letter-spacing:-.02em; margin-top:18px; }
+  .cap-card p{ font-size:14px; color:var(--body); line-height:1.65; margin-top:9px; }
+
+  /* ===== WHERE FITS — immersive application carousel ===== */
+  .appcar-wrap{ max-width:1440px; margin:0 auto; padding:0 24px; }
+  .appcar{ display:flex; gap:16px; height:600px; }
+  .appcar-panel{ position:relative; flex:1; min-width:0; border-radius:12px; overflow:hidden; cursor:pointer; background:#16191e;
+    transition:flex .55s cubic-bezier(.4,0,.2,1), filter .45s ease; outline:none; }
+  .appcar-panel:not(.active){ filter:brightness(.5) saturate(.85); }
+  .appcar-panel.active{ flex:3.2; }
+  .appcar-panel:focus-visible{ box-shadow:0 0 0 3px var(--blue-soft); }
+  .appcar-bg{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .appcar-panel.rev{ background:#0e1116; }
+  .appcar-panel.rev .appcar-bg{ object-fit:cover; object-position:center; }
+  .appcar-overlay{ position:absolute; inset:0; background:linear-gradient(to top, rgba(0,0,0,.9) 0%, rgba(0,0,0,.55) 32%, rgba(0,0,0,.15) 62%, rgba(0,0,0,.05) 100%); }
+  .appcar-content{ position:absolute; left:0; right:0; bottom:0; padding:30px 30px 32px; color:#fff; z-index:2; }
+  .appcar-content h3{ color:#fff; font-size:21px; font-weight:700; letter-spacing:-.02em; line-height:1.2; }
+  .appcar-desc{ max-height:0; opacity:0; overflow:hidden; margin-top:0;
+    transition:max-height .5s ease, opacity .4s ease, margin-top .4s ease; }
+  .appcar-panel.active .appcar-desc{ max-height:160px; opacity:1; margin-top:11px; }
+  .appcar-desc p{ font-size:14.5px; color:#d6d9de; line-height:1.6; max-width:420px; }
+
+  /* ===== AI WORKFLOW — icon timeline (icons only, no numbers) ===== */
+  .flow{ position:relative; display:grid; grid-template-columns:repeat(5,1fr); gap:0; }
+  /* connector line passes through the center of every icon (icon = 54px tall, center = 27px) */
+  .flow::before{ content:""; position:absolute; top:26px; left:10%; right:10%; height:2px; background:var(--border); z-index:0; }
+  .flow-step{ position:relative; z-index:1; text-align:center; padding:0 14px; }
+  .flow-node{ width:54px; height:54px; border-radius:13px; background:#fff; border:1px solid var(--border); color:var(--blue); display:flex; align-items:center; justify-content:center; margin:0 auto 20px; }
+  .flow-node svg{ width:23px; height:23px; }
+  .flow-step h4{ font-size:17px; font-weight:700; letter-spacing:-.02em; }
+  .flow-step p{ font-size:13.5px; color:var(--body); line-height:1.6; margin:9px auto 0; max-width:230px; }
+
+  /* ===== OEM (dark split) ===== */
+  .oem-split{ display:grid; grid-template-columns:minmax(0, 1.35fr) minmax(320px, 0.75fr); align-items:center; gap:0; border:1px solid var(--dark-border); border-radius:16px; overflow:hidden; }
+  .oem-media{ position:relative; overflow:hidden; background:var(--dark-2); }
+  .oem-media img{ width:100%; height:auto; display:block; }
+  .oem-media .ph{ position:absolute; inset:0; display:none; align-items:center; justify-content:center; color:#475569; font-weight:700; }
+  .oem-copy{ padding:60px 56px; display:flex; flex-direction:column; justify-content:center; }
+  .oem-copy h2{ font-size:clamp(28px,3.2vw,40px); font-weight:800; line-height:1.08; letter-spacing:-.03em; margin-top:16px; }
+  .oem-copy .lead{ font-size:15.5px; color:#a8aeb6; line-height:1.7; margin-top:18px; }
+  .oem-list{ list-style:none; margin:28px 0 0; padding:0; display:flex; flex-direction:column; gap:18px; }
+  .oem-list li{ display:flex; gap:15px; }
+  .oem-list .oico{ flex:none; width:38px; height:38px; border-radius:9px; background:rgba(37,99,235,.16); color:var(--blue-soft); display:flex; align-items:center; justify-content:center; }
+  .oem-list .oico svg{ width:19px; height:19px; }
+  .oem-list h3{ font-size:16.5px; font-weight:700; }
+  .oem-list p{ font-size:14px; color:#a8aeb6; line-height:1.6; margin-top:4px; }
+
+  /* ===== FINAL CTA ===== */
+  .final{ text-align:center; max-width:680px; margin:0 auto; }
+  .final h2{ font-size:clamp(30px,3.6vw,46px); font-weight:800; line-height:1.08; letter-spacing:-.03em; }
+  .final p{ font-size:17px; color:var(--body); line-height:1.7; margin-top:18px; }
+  .final .hero-cta{ justify-content:center; margin-top:32px; }
+
+  /* ===== FOOTER ===== */
+  .footer{ padding:46px 0; border-top:1px solid var(--border); }
+  .footer-inner{ display:flex; align-items:center; justify-content:space-between; gap:18px; flex-wrap:wrap; }
+  .footer-logo{ display:inline-flex; align-items:center; text-decoration:none; }
+  .footer-logo img{ height:24px; width:auto; display:block; }
+  .footer p{ font-size:13.5px; color:var(--body); }
+
+  /* ===== Responsive ===== */
+  @media (max-width:1120px){
+    .appcar{ height:460px; }
+  }
+  @media (max-width:980px){
+    :root{ --pad:32px; }
+    .sec{ padding:84px 0; }
+    .hero{ padding:56px 0; }
+    .hero-grid{ grid-template-columns:1fr; gap:40px; }
+    .hero-media{ order:-1; min-height:360px; }
+    .split-head{ grid-template-columns:1fr; gap:22px; align-items:start; }
+    .spec-split{ grid-template-columns:1fr; gap:36px; }
+    .spec-left{ position:static; }
+    .appcar{ height:440px; }
+    .cap-grid{ grid-template-columns:repeat(2,1fr); }
+    /* vertical timeline — connector runs through icon centers (icon 54px wide, center 27px) */
+    .flow{ grid-template-columns:1fr; gap:8px; }
+    .flow::before{ display:none; }
+    .flow-step{ display:flex; align-items:flex-start; text-align:left; gap:20px; padding:0; }
+    .flow-step .flow-node{ margin:0; flex:none; }
+    .flow-step:not(:last-child)::after{ content:""; position:absolute; top:54px; bottom:-8px; left:26px; width:2px; background:var(--border); z-index:0; }
+    .flow-step p{ max-width:none; margin-left:0; margin-right:0; }
+    .flow-text{ padding-bottom:16px; }
+    .oem-split{ grid-template-columns:1fr; }
+    .oem-media{ align-self:stretch; }
+    .oem-copy{ padding:48px 36px; }
+  }
+  @media (max-width:680px){
+    .sec{ padding:60px 0; }
+    .nav-links{ display:none; }
+    .nav .nav-cta{ display:none; }
+    .nav-burger{ display:flex; }
+    .hero-stats{ grid-template-columns:1fr; margin-top:44px; }
+    .hero-stat{ border-right:none; border-bottom:1px solid var(--border); }
+    .hero-stat:last-child{ border-bottom:none; }
+    .why-grid{ grid-template-columns:1fr; }
+    .cap-grid{ grid-template-columns:1fr; }
+    .appcar{ flex-direction:column; height:auto; }
+    .appcar-panel, .appcar-panel.active{ flex:none; height:230px; filter:none; }
+    .appcar-panel .appcar-desc{ max-height:200px; opacity:1; margin-top:11px; }
+  }
+  @media (max-width:400px){
+    .hero-cta .btn, .final .hero-cta .btn{ flex:1 1 100%; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ========== NAV ========== -->
+<nav class="nav">
+  <div class="wrap nav-inner">
+    <a href="#top" class="nav-logo" aria-label="GMIC.AI home"><img src="assets/img/logo.svg" alt="GMIC.AI"></a>
+    <div class="nav-links">
+      <a href="#specs" class="nav-link">Specs</a>
+      <a href="#why" class="nav-link">Why MIC05R2</a>
+      <a href="#capabilities" class="nav-link">Capabilities</a>
+      <a href="#applications" class="nav-link">Applications</a>
+      <a href="#workflow" class="nav-link">Workflow</a>
+      <a href="#oem" class="nav-link">OEM/ODM</a>
+    </div>
+    <div class="nav-cta"><a href="#contact" class="btn btn-dark">Request Evaluation Unit</a></div>
+    <button class="nav-burger" id="navBurger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-overlay" id="mobileOverlay"></div>
+<aside class="mobile-nav" id="mobileNav" aria-label="Mobile menu">
+  <a href="#specs">Specs</a>
+  <a href="#why">Why MIC05R2</a>
+  <a href="#capabilities">Capabilities</a>
+  <a href="#applications">Applications</a>
+  <a href="#workflow">Workflow</a>
+  <a href="#oem">OEM/ODM</a>
+  <a href="#contact" class="btn btn-dark">Request Evaluation Unit</a>
+</aside>
+
+<span id="top"></span>
+
+<!-- ========== HERO ========== -->
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow">MIC05R2 Evaluation Unit</span>
+        <h1>Bringing Revenue Intelligence Beyond Virtual Meetings</h1>
+        <p class="support">Secure, offline-capable audio capture for real-world customer conversations.</p>
+        <div class="hero-cta">
+          <a href="#contact" class="btn btn-blue">Request Evaluation Unit <i data-lucide="arrow-right"></i></a>
+          <a href="#specs" class="btn btn-ghost">View Key Specifications</a>
+        </div>
+      </div>
+      <div class="hero-media">
+        <span class="media-tag"><span class="pulse" aria-hidden="true"></span> Field-ready capture</span>
+        <img src="assets/img/MIC05.png" alt="MIC05R2 evaluation unit" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+        <div class="ph"><span class="ph-name">MIC05R2</span><span>Product image</span></div>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="v">Up to 16h</div><div class="k">Standard recording per charge</div></div>
+      <div class="hero-stat"><div class="v">6&ndash;7h</div><div class="k">With continuous AI noise reduction</div></div>
+      <div class="hero-stat"><div class="v">~10 days</div><div class="k">Local recording capacity</div></div>
+    </div>
+  </div>
+</header>
+
+<!-- ========== KEY SPECIFICATIONS (5 in a row) ========== -->
+<section class="sec" id="specs" style="border-top:1px solid var(--border);">
+  <div class="wrap">
+    <div class="spec-split">
+      <div class="spec-left">
+        <span class="eyebrow">Key Specifications</span>
+        <h2>Engineered for a full day in the field.</h2>
+        <p>Hardware built around real sales and clinical workflows &mdash; from all-day battery life to secure, reusable local storage.</p>
+      </div>
+      <div class="spec-grid">
+        <article class="spec-card">
+          <div class="spec-ico"><i data-lucide="battery-charging"></i></div>
+          <div class="spec-body">
+            <h3>Battery Life</h3>
+            <p class="note">A full day of customer-facing activities.</p>
+            <ul class="spec-list">
+              <li>Up to 16h standard recording.</li>
+              <li>~6&ndash;7h with continuous AI noise reduction.</li>
+            </ul>
+          </div>
+        </article>
+        <article class="spec-card">
+          <div class="spec-ico"><i data-lucide="hard-drive"></i></div>
+          <div class="spec-body">
+            <h3>Storage</h3>
+            <p class="note">Built for real-world sales workflows.</p>
+            <ul class="spec-list">
+              <li>~10 working days of local recording capacity for a typical field sales representative.</li>
+              <li>Uploaded recordings can be automatically cleared, enabling continuous storage reuse.</li>
+            </ul>
+          </div>
+        </article>
+        <article class="spec-card">
+          <div class="spec-ico cyan"><i data-lucide="wifi"></i></div>
+          <div class="spec-body">
+            <h3>Connectivity</h3>
+            <p class="note">Sync and charge without extra adapters.</p>
+            <div class="spec-tags">
+              <span class="spec-tag cyan"><i data-lucide="wifi"></i> Wi-Fi</span>
+              <span class="spec-tag"><i data-lucide="usb"></i> USB-C</span>
+            </div>
+          </div>
+        </article>
+        <article class="spec-card">
+          <div class="spec-ico"><i data-lucide="fingerprint"></i></div>
+          <div class="spec-body">
+            <h3>Identity &amp; Pairing</h3>
+            <p class="note">Tie each recording to the right context.</p>
+            <div class="spec-tags">
+              <span class="spec-tag"><i data-lucide="nfc"></i> NFC Pairing</span>
+              <span class="spec-tag"><i data-lucide="link"></i> Context Binding</span>
+              <span class="spec-tag"><i data-lucide="check-circle"></i> Consent Capture</span>
+            </div>
+          </div>
+        </article>
+        <article class="spec-card">
+          <div class="spec-ico green"><i data-lucide="shield-check"></i></div>
+          <div class="spec-body">
+            <h3>Security</h3>
+            <p class="note">Protect audio from capture through upload.</p>
+            <div class="spec-tags">
+              <span class="spec-tag green"><i data-lucide="cpu"></i> Secure Element</span>
+              <span class="spec-tag green"><i data-lucide="lock"></i> Encrypted Upload</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== WHY MIC05R2 (dark) ========== -->
+<section class="sec sec-dark" id="why">
+  <div class="wrap">
+    <div class="split-head">
+      <div>
+        <span class="eyebrow">Why MIC05R2</span>
+        <h2>Conversation intelligence,<br>beyond the meeting room.</h2>
+      </div>
+      <div class="right-col">
+        <p>Most conversation intelligence platforms are designed around virtual meetings. MIC05R2 extends those workflows into real-world customer interactions by providing secure, offline-capable audio capture for field sales, healthcare, and other in-person environments.</p>
+      </div>
+    </div>
+    <div class="why-grid">
+      <article class="why-card">
+        <span class="why-num">01</span>
+        <div class="why-ico"><i data-lucide="video-off"></i></div>
+        <h3>Beyond Virtual Meetings</h3>
+        <p>Zoom and Teams only capture part of the customer relationship. MIC05R2 records the in-person conversations where revenue and care decisions actually happen.</p>
+      </article>
+      <article class="why-card">
+        <span class="why-num">02</span>
+        <div class="why-ico"><i data-lucide="wifi-off"></i></div>
+        <h3>Offline-Capable Capture</h3>
+        <p>Recording does not depend on a live connection. Conversations are captured reliably in low- or no-signal field, clinical, and on-site environments.</p>
+      </article>
+      <article class="why-card">
+        <span class="why-num">03</span>
+        <div class="why-ico"><i data-lucide="shield-check"></i></div>
+        <h3>Secure Enterprise Upload</h3>
+        <p>Audio stays in protected local storage until it is synced over Wi-Fi with encrypted transfer &mdash; built for enterprise data-handling expectations.</p>
+      </article>
+      <article class="why-card">
+        <span class="why-num">04</span>
+        <div class="why-ico"><i data-lucide="link"></i></div>
+        <h3>Context + Consent Binding</h3>
+        <p>An NFC tap binds each recording to the right user and account context, with consent capture designed into the in-person recording flow.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ========== CORE CAPABILITIES ========== -->
+<section class="sec" id="capabilities">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">Core Capabilities</span>
+      <h2>Capture-grade hardware for real-world voice.</h2>
+      <p>Everything needed to turn an in-person conversation into clean, secure audio your AI workflows can use.</p>
+    </div>
+    <div class="cap-grid">
+      <article class="cap-card"><div class="cap-ico"><i data-lucide="mic"></i></div><h3>Offline Audio Capture</h3><p>Records reliably without a live network connection, so conversations are never missed in low- or no-signal environments.</p></article>
+      <article class="cap-card"><div class="cap-ico"><i data-lucide="audio-waveform"></i></div><h3>AI Noise Reduction</h3><p>On-device noise reduction helps keep speech clear in busy field, retail, and clinical settings.</p></article>
+      <article class="cap-card"><div class="cap-ico green"><i data-lucide="database"></i></div><h3>Secure Local Storage</h3><p>Recordings are held in protected local storage until they are uploaded, then space can be reused.</p></article>
+      <article class="cap-card"><div class="cap-ico"><i data-lucide="check-circle"></i></div><h3>Consent-Aware Recording</h3><p>Designed to support consent capture as part of the recording flow for in-person conversations.</p></article>
+      <article class="cap-card"><div class="cap-ico cyan"><i data-lucide="upload-cloud"></i></div><h3>Wi-Fi Upload</h3><p>Syncs recordings over Wi-Fi when network access is available, with encrypted transfer.</p></article>
+      <article class="cap-card"><div class="cap-ico"><i data-lucide="nfc"></i></div><h3>NFC Pairing / Context Binding</h3><p>A quick NFC tap pairs the device and binds each recording to the right user and account context.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ========== WHERE MIC05R2 FITS (4 in a row, scene images) ========== -->
+<section class="sec" id="applications" style="background:var(--bg-soft);">
+  <div class="wrap">
+    <div class="split-head">
+      <div>
+        <span class="eyebrow">Applications</span>
+        <h2>Where MIC05R2 fits.</h2>
+      </div>
+      <div class="right-col">
+        <p>Built for teams that need trustworthy audio from the conversations that happen outside the meeting platform &mdash; in the field, in the clinic, and on every customer visit.</p>
+      </div>
+    </div>
+  </div>
+  <div class="appcar-wrap">
+    <div class="appcar" id="appcar">
+      <article class="appcar-panel rev active" tabindex="0" aria-label="Revenue Intelligence">
+        <img class="appcar-bg" src="assets/img/scene-revenue.png" alt="Revenue intelligence" onerror="this.style.display='none';">
+        <div class="appcar-overlay"></div>
+        <div class="appcar-content">
+          <h3>Revenue Intelligence</h3>
+          <div class="appcar-desc"><p>Capture customer conversations beyond Zoom, Teams, and conference rooms.</p></div>
+        </div>
+      </article>
+      <article class="appcar-panel" tabindex="0" aria-label="Field Sales">
+        <img class="appcar-bg" src="assets/img/scene-field.png" alt="Field sales worker wearing capture device" loading="lazy" onerror="this.style.display='none';">
+        <div class="appcar-overlay"></div>
+        <div class="appcar-content">
+          <h3>Field Sales</h3>
+          <div class="appcar-desc"><p>Support in-person meetings, customer visits, and account reviews.</p></div>
+        </div>
+      </article>
+      <article class="appcar-panel" tabindex="0" aria-label="Healthcare AI Scribes">
+        <img class="appcar-bg" src="assets/img/scene-healthcare.png" alt="Clinician with documentation device" loading="lazy" onerror="this.style.display='none';">
+        <div class="appcar-overlay"></div>
+        <div class="appcar-content">
+          <h3>Healthcare AI Scribes</h3>
+          <div class="appcar-desc"><p>Enable documentation workflows in clinics, hospitals, and home-health environments.</p></div>
+        </div>
+      </article>
+      <article class="appcar-panel" tabindex="0" aria-label="Enterprise Voice AI">
+        <img class="appcar-bg" src="assets/img/scene-enterprise.png" alt="Enterprise professional with voice device" loading="lazy" onerror="this.style.display='none';">
+        <div class="appcar-overlay"></div>
+        <div class="appcar-content">
+          <h3>Enterprise Voice AI</h3>
+          <div class="appcar-desc"><p>Provide high-quality audio input for AI agents and workflow automation platforms.</p></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ========== AI WORKFLOW ========== -->
+<section class="sec" id="workflow" style="border-top:1px solid var(--border);">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">AI Workflow</span>
+      <h2>From conversation to coaching.</h2>
+      <p>MIC05R2 slots into the AI pipeline you already run &mdash; capture in the field, then transcribe, analyze, and coach.</p>
+    </div>
+    <div class="flow">
+      <div class="flow-step"><div class="flow-node"><i data-lucide="mic"></i></div><div class="flow-text"><h4>Capture</h4><p>Record real-world conversations securely.</p></div></div>
+      <div class="flow-step"><div class="flow-node"><i data-lucide="upload-cloud"></i></div><div class="flow-text"><h4>Upload</h4><p>Sync over Wi-Fi when network access is available.</p></div></div>
+      <div class="flow-step"><div class="flow-node"><i data-lucide="file-text"></i></div><div class="flow-text"><h4>Transcribe</h4><p>Send audio into transcription or AI scribe systems.</p></div></div>
+      <div class="flow-step"><div class="flow-node"><i data-lucide="bar-chart-3"></i></div><div class="flow-text"><h4>Analyze</h4><p>Extract account, care, or workflow intelligence.</p></div></div>
+      <div class="flow-step"><div class="flow-node"><i data-lucide="graduation-cap"></i></div><div class="flow-text"><h4>Coach</h4><p>Feed insights back to teams and AI workflows.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== OEM / ODM (dark split) ========== -->
+<section class="sec sec-dark" id="oem">
+  <div class="wrap">
+    <div class="oem-split">
+      <div class="oem-media">
+        <img src="assets/img/OEMODM.jpg" alt="OEM and ODM hardware development" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+        <div class="ph">Manufacturing</div>
+      </div>
+      <div class="oem-copy">
+        <span class="eyebrow">GMIC.AI</span>
+        <h2>OEM / ODM hardware partner for AI voice platforms.</h2>
+        <p class="lead">GMIC.AI helps AI voice platforms move from software-only workflows into reliable, deployable hardware for real-world environments. Take MIC05R2 as-is, or build on it.</p>
+        <ul class="oem-list">
+          <li><span class="oico"><i data-lucide="code-2"></i></span><div><h3>Custom Firmware</h3><p>Tailor capture behavior, upload logic, and device integration to your platform.</p></div></li>
+          <li><span class="oico"><i data-lucide="tag"></i></span><div><h3>White Label Solutions</h3><p>Ship the hardware under your own brand, with your packaging and onboarding.</p></div></li>
+          <li><span class="oico"><i data-lucide="server"></i></span><div><h3>Enterprise Deployment Support</h3><p>Fleet provisioning, rollout, and lifecycle support across enterprise teams.</p></div></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FINAL CTA ========== -->
+<section class="sec" id="contact">
+  <div class="wrap">
+    <div class="final">
+      <span class="eyebrow" style="justify-content:center;">Get Started</span>
+      <h2 style="margin-top:18px;">Bring real-world conversations into your AI workflow.</h2>
+      <p>Request an evaluation unit or talk to our team about an OEM / ODM program for your platform.</p>
+      <div class="hero-cta">
+        <a href="mailto:trigg@gmic.ai?subject=MIC05R2%20Evaluation%20Unit%20Request" class="btn btn-blue">Request Evaluation Unit <i data-lucide="arrow-right"></i></a>
+        <a href="mailto:trigg@gmic.ai?subject=Contact%20GMIC.AI%20%E2%80%93%20MIC05R2" class="btn btn-ghost">Contact GMIC.AI</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <a href="#top" class="footer-logo" aria-label="GMIC.AI"><img src="assets/img/logo.svg" alt="GMIC.AI"></a>
+    <p>GMIC.AI &middot; OEM / ODM Hardware Partner for AI Voice Platforms</p>
+  </div>
+</footer>
+
+<script>
+  (function(){
+    var burger=document.getElementById('navBurger'),nav=document.getElementById('mobileNav'),overlay=document.getElementById('mobileOverlay');
+    function close(){nav.classList.remove('open');overlay.classList.remove('open');burger.classList.remove('open');burger.setAttribute('aria-expanded','false');}
+    function toggle(){var o=nav.classList.toggle('open');overlay.classList.toggle('open',o);burger.classList.toggle('open',o);burger.setAttribute('aria-expanded',o?'true':'false');}
+    burger.addEventListener('click',toggle);overlay.addEventListener('click',close);
+    nav.querySelectorAll('a').forEach(function(a){a.addEventListener('click',close);});
+  })();
+  // Applications carousel: auto-rotate, hover to pin, resume on leave
+  (function(){
+    var car=document.getElementById('appcar'); if(!car) return;
+    var panels=[].slice.call(car.querySelectorAll('.appcar-panel'));
+    if(!panels.length) return;
+    var idx=0, timer=null, paused=false;
+    function setActive(i){ idx=i; panels.forEach(function(p,k){ p.classList.toggle('active', k===i); }); }
+    function next(){ setActive((idx+1)%panels.length); }
+    function start(){ stop(); timer=setInterval(function(){ if(!paused) next(); }, 4200); }
+    function stop(){ if(timer){ clearInterval(timer); timer=null; } }
+    panels.forEach(function(p,k){
+      p.addEventListener('mouseenter', function(){ paused=true; setActive(k); });
+      p.addEventListener('mouseleave', function(){ paused=false; });
+      p.addEventListener('focus', function(){ paused=true; setActive(k); });
+      p.addEventListener('blur', function(){ paused=false; });
+      p.addEventListener('click', function(){ setActive(k); });
+    });
+    setActive(0); start();
+  })();
+  (function(){
+    function init(){ if(window.lucide&&typeof window.lucide.createIcons==='function'){window.lucide.createIcons();} }
+    if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',init);}else{init();}
+  })();
+</script>
+</body>
+</html>
